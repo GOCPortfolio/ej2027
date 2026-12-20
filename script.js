@@ -562,14 +562,6 @@ const QR = (function () {
   /* ==========================================================
      TIMELINE + VENUE
      ========================================================== */
-  const tl = $('#tl');
-  V.forEach(v => {
-    const li = el('li', 'tl-item'); const dot = el('div', 'tl-dot'); dot.innerHTML = ICON(v.icon || 'rings');
-    const card = el('div', 'tl-card'); card.append(el('p', 'tl-time', v.time + ' ' + C.date.tz), el('h3', 'tl-title', v.role), el('p', 'tl-where', v.hall + ', ' + CE.name));
-    li.append(dot, card); tl.append(li);
-  });
-  $('#tlNote').textContent = 'Both events take place at ' + CE.name + ', in different halls of the same centre.';
-
   $('#vmName').textContent = CE.name; $('#vmAddr').textContent = CE.address;
   const vl = $('#venueList');
   V.forEach(v => {
@@ -768,13 +760,12 @@ const QR = (function () {
      ========================================================== */
   const par = $$('[data-par]').map(n => ({ n, sp: parseFloat(n.dataset.par), top: 0, h: 0, cur: 0, hero: !!n.closest('#hero') }));
   const bar = $('#progress span'), heroInner = $('#heroInner'), heroEl = $('#hero');
-  const union = $('#unionTrack'), stick = $('#unionStick'), ringL = $('#ringL'), ringR = $('#ringR'), spark = $('#uSpark'), tlEl = $('#tl');
-  let vh = innerHeight, docH = 1, unionTop = 0, unionH = 1, tlTop = 0, tlH = 1, burstDone = false;
+  const union = $('#unionTrack'), stick = $('#unionStick'), ringL = $('#ringL'), ringR = $('#ringR'), spark = $('#uSpark');
+  let vh = innerHeight, docH = 1, unionTop = 0, unionH = 1, burstDone = false;
   function measure() {
     vh = innerHeight; docH = document.documentElement.scrollHeight;
     par.forEach(o => { const t = o.n.style.transform; o.n.style.transform = ''; const r = o.n.getBoundingClientRect(); o.top = r.top + scrollY; o.h = r.height; o.n.style.transform = t; });
     const ur = union.getBoundingClientRect(); unionTop = ur.top + scrollY; unionH = ur.height;
-    const tr = tlEl.getBoundingClientRect(); tlTop = tr.top + scrollY; tlH = tr.height;
   }
   addEventListener('resize', measure); addEventListener('load', measure); setTimeout(measure, 600); setTimeout(measure, 2500);
   let mouseX = 0, mouseY = 0, tmx = 0, tmy = 0;
@@ -810,8 +801,6 @@ const QR = (function () {
         if (b >= .98 && !burstDone) { burstDone = true; const r = stick.getBoundingClientRect(); petals.burst(innerWidth / 2, r.top + r.height * .6, 30); }
         if (b < .5) burstDone = false;
       }
-      // timeline line fill
-      tlEl.style.setProperty('--tp', clamp((y + vh * .62 - tlTop) / Math.max(1, tlH), 0, 1).toFixed(3));
       // ribbon speed follows scroll
       mqX -= (.7 + Math.abs(vel) * .45) * dt; if (mqX <= -mqW) mqX += mqW; mqTrack.style.transform = 'translate3d(' + mqX.toFixed(1) + 'px,0,0)';
       petals.setVel(vel); petals.frame(dt);
@@ -819,7 +808,7 @@ const QR = (function () {
     requestAnimationFrame(frame);
   }
   if (reduceMotion) {
-    stick.style.setProperty('--a', 1); stick.style.setProperty('--b', 1); stick.style.setProperty('--c', 1); setRings(1); tlEl.style.setProperty('--tp', 1);
+    stick.style.setProperty('--a', 1); stick.style.setProperty('--b', 1); stick.style.setProperty('--c', 1); setRings(1);
     addEventListener('scroll', () => { bar.style.transform = 'scaleX(' + clamp(scrollY / Math.max(1, docH - vh), 0, 1) + ')'; }, { passive: true });
   }
   setRings(0);
