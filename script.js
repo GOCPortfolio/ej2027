@@ -8,11 +8,10 @@ const CONFIG = {
   siteUrl: "https://gocportfolio.github.io/ej2027/",
 
   couple: { altNames: "Esther and Joseph" },
-  bride:  { title: "Miss", given: "Esther", surname: "Ifekoya", hero: "Esther", parents: "Daughter of Pst Stephen Ifekoya and Dr Kelechi Ifekoya" },
-  groom:  { title: "Mr",   given: "Joseph", surname: "Omoruyi", hero: "Joseph", parents: "Son of Mr Reuben Omoruyi and Mrs Mercy Omoruyi" },
+  bride:  { title: "", given: "Esther", surname: "Ifekoya", hero: "Esther", parents: "Daughter of Pst Stephen Ifekoya and Dr Kelechi Ifekoya" },
+  groom:  { title: "",   given: "Joseph", surname: "Omoruyi", hero: "Joseph", parents: "Son of Mr Reuben Omoruyi and Mrs Mercy Omoruyi" },
   card: {
-    request: "joyfully invite you to celebrate the white wedding of their beloved children",
-    closing: "As they begin a lifetime of love, laughter and togetherness"
+    invite: "You are invited to the white wedding of"
   },
   seal:   { letters: "EJ" },
   hashtag: "#EJ27",
@@ -89,10 +88,7 @@ const CONFIG = {
   },
 
   faq: [
-    { q: "What is the dress code?", a: ["We would love to see you in the colours of the day:"], swatches: true },
-    { q: "Where exactly is the venue?", a: ["The vow ceremony (Ciyona Lakeview, 10:00 AM) and the reception (Omega Hall, 12:00 PM) are both at Caritas Event Centre, Ibeshe Tuntun Road, Ebute Ikorudu, Lagos, in different halls of the same centre."] },
-    { q: "Where can I park?", a: ["Parking details will be shared closer to the day. Please contact the person below if you need help on arrival."] },
-    { q: "Where can I stay?", a: ["For hotel suggestions near the venue, please contact the person below and we will gladly help."] },
+    { q: "Where can I park?", a: ["Parking is available at the event centre."] },
     { q: "Who can I contact?", a: [{ text: "{contactName}: " }, { phone: true }] },
     { q: "How does my QR pass work?", a: ["When you RSVP and accept, you receive a personal QR pass. Save or screenshot it, and show it at the entrance on the wedding day so our team can confirm your invitation quickly."] },
     { q: "Who created this beautiful wedding website?", a: [

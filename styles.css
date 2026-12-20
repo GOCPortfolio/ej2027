@@ -564,3 +564,21 @@ body.intro-lock .petals{opacity:0}
   .ft-fl-l{width:min(26vw,420px);left:-3vw}
   .ft-fl-r{width:min(24vw,400px);right:-3vw}
 }
+
+/* --- v2 edits: simpler hero, one name font, shorter card wording --- */
+.hero-names .n1,.hero-names .n2{font-size:clamp(4.4rem,21vw,6.6rem)}
+.hero-names .amp{font-size:3rem}
+.hero-hash{font-size:1.25rem;margin-top:14px}
+.hero-tag{font-size:1.7rem;margin-top:10px}
+.invite{font-style:italic;font-size:1.35rem;color:var(--muted);margin:18px auto 6px;max-width:16rem;line-height:1.35}
+.person .given{font-family:var(--f-script);font-size:4rem;letter-spacing:0;text-transform:none;font-weight:400;line-height:1.05;margin:6px 0 0;padding:.04em .12em}
+.person .surname{font-size:2.9rem;margin-top:-2px}
+@media (min-width:900px){
+  .hero-names .n1,.hero-names .n2{font-size:clamp(5rem,9.5vw,9rem)}
+  .hero-names .amp{font-size:4.4rem}
+  .hero-hash{font-size:1.5rem}
+  .hero-tag{font-size:2.1rem}
+  .invite{font-size:1.6rem;max-width:22rem}
+  .person .given{font-size:5.4rem}
+  .person .surname{font-size:3.6rem}
+}
