@@ -582,3 +582,9 @@ body.intro-lock .petals{opacity:0}
   .person .given{font-size:5.4rem}
   .person .surname{font-size:3.6rem}
 }
+
+/* --- v3: stop gradient-filled script text clipping long descenders (the "p" in Joseph) --- */
+.hero-names .ch{padding:.06em .1em .42em;margin:0 -.1em -.42em}
+.hero-names .n1,.hero-names .n2{padding-bottom:.1em}
+.h-script,.u-e,.u-j,.person .given,.person .surname,.foot-names,.foot-tag,.father-label,.cal-h{padding-bottom:.32em;margin-bottom:-.32em}
+.u-names>span{overflow:visible}
