@@ -676,7 +676,7 @@ const QR = (function () {
 
   async function drawPass(cv, p) {
     const logo = new Image(); logo.src = 'assets/logo.webp';
-    try { await Promise.race([Promise.all([document.fonts.load('56px "Pinyon Script"'), document.fonts.load('22px "Cinzel"'), logo.decode()]), wait(2000)]); } catch (e) {}
+    try { await Promise.race([Promise.all([document.fonts.load('56px "Great Vibes"'), document.fonts.load('22px "Cinzel"'), logo.decode()]), wait(2000)]); } catch (e) {}
     const W = 720, H = 1040, x = cv.getContext('2d'); cv.width = W; cv.height = H;
     const bg = x.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#FFFBFD'); bg.addColorStop(.55, '#F8EEF6'); bg.addColorStop(1, '#E8F3F8');
     x.fillStyle = bg; x.fillRect(0, 0, W, H);
@@ -685,7 +685,7 @@ const QR = (function () {
     x.textAlign = 'center'; x.fillStyle = '#5B3F7C';
     x.font = '500 20px Cinzel, "Times New Roman", serif'; if ('letterSpacing' in x) x.letterSpacing = '6px'; x.fillText('WEDDING ENTRY PASS', W / 2, 266);
     if ('letterSpacing' in x) x.letterSpacing = '0px';
-    x.fillStyle = '#2A2358'; x.font = '58px "Pinyon Script", "Brush Script MT", cursive'; x.fillText(C.bride.hero + ' & ' + C.groom.hero, W / 2, 330);
+    x.fillStyle = '#2A2358'; x.font = '58px "Great Vibes", "Brush Script MT", cursive'; x.fillText(C.bride.hero + ' & ' + C.groom.hero, W / 2, 330);
     x.fillStyle = '#5E5877'; x.font = '500 17px Cinzel, serif'; if ('letterSpacing' in x) x.letterSpacing = '3px'; x.fillText(C.date.long.toUpperCase(), W / 2, 366); if ('letterSpacing' in x) x.letterSpacing = '0px';
     const q = QR.encode(passUrl(p.code)), cell = Math.floor(380 / (q.size + 8)), qs = cell * (q.size + 8), qx = (W - qs) / 2, qy = 392;
     x.fillStyle = '#fff'; x.fillRect(qx - 12, qy - 12, qs + 24, qs + 24); x.strokeStyle = '#C79A4B'; x.lineWidth = 2; x.strokeRect(qx - 12, qy - 12, qs + 24, qs + 24);
