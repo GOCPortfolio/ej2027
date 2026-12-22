@@ -103,7 +103,7 @@ const CONFIG = {
   ],
 
   footer: {
-    thanks: "Thank you for being part of our story. Your love, prayers and presence mean the world to us.",
+    thanks: "Thank you for being part of our story. Your love, prayers and presence means the world to us.",
     shareMessage: "You are invited to celebrate the wedding of Esther & Joseph on Saturday, 17th April 2027. #EJ27"
   },
 
